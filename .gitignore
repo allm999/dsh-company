@@ -1,0 +1,16 @@
+node_modules/
+npm-debug.log*
+*.bak
+*.bak-*
+.env
+.env.local
+.env.*.local
+logs/
+*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
