@@ -2,6 +2,13 @@
 
 Company Workbench is a Windows plugin for DeepSeek Harness (DSH) Desktop. It adds an organization workspace for assigning tasks, configuring employees and models, and reviewing conversations, meetings, and model usage. A local Node.js service runs at `http://127.0.0.1:3847` and DSH displays the workspace in its sidebar.
 
+## Origins and design references / 项目来源与参考
+
+- **Genesis AI Studio and Quorum.** Company grew out of Genesis AI Studio, a local client originally built around a Quorum organization. The organization roles, reporting relationships, and organization-state format carry over. The current release runs the task engine and SQLite graph locally, with compatibility for legacy `QUORUM.md` model bindings. [Original project README](https://github.com/allm999/dsh-company/blob/0c497c5/README.md)
+- **ATX Workbench.** ATX informed the organization navigation, task-session layout, and execution timeline. Its task workflow also inspired the planner–worker loop. See [the workbench UI](studio.html) and [the task engine](engine.mjs).
+- **ARTEX graph model.** The local goal graph draws on the `exploration_nodes` data model. Company applies that structure to its own goals, tasks, and execution records. See [the SQLite graph implementation](graph.mjs).
+- **DeepSeek Harness (DSH).** DSH Desktop provides the plugin host and sidebar integration. The DSH CLI also serves as the default local execution backend. See [the plugin manifest](package.json), [sidebar integration](client.js), and [harness launcher](harness.mjs).
+
 ## Features
 
 | Workspace | What you can do |
@@ -16,7 +23,7 @@ Company Workbench is a Windows plugin for DeepSeek Harness (DSH) Desktop. It add
 ## Install in DSH Desktop
 
 1. Install DSH Desktop and Node.js 22.19 or later.
-2. Download `dsh-company.zip` from [Releases](https://github.com/allm999/genesis-ai-studio/releases) and extract it under `%USERPROFILE%\.dsh\plugins`. If you use a custom `DSH_HOME`, extract it under that directory's `plugins` instead.
+2. Download `dsh-company.zip` from [Releases](https://github.com/allm999/dsh-company/releases) and extract it under `%USERPROFILE%\.dsh\plugins`. If you use a custom `DSH_HOME`, extract it under that directory's `plugins` instead.
 3. Run `npm ci` inside the extracted `dsh-company` directory.
 4. Register `dsh-company` as a local package in your active DSH Desktop profile. For a pnpm-based profile, add a dependency named `dsh-company` to its `package.json` using `"link:../../plugins/dsh-company"` when the profile is at `<DSH_HOME>/profiles/desktop`. Run `pnpm install` in that profile directory to resolve the link.
 5. Add this entry to the active profile's `cordis.patch.yml`, restart DSH Desktop, and open **Company Workbench** in the sidebar.
