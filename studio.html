@@ -2318,7 +2318,7 @@ function showUsage(root){
       }
     }).catch(error=>node('p','未能读取档案余额：'+error.message,walletBody));
 
-    const bill=card(root,'API 中转站用量','当前 API Key 的累计扣额，包含同一 Key 在其他客户端的调用。');
+    const bill=card(root,'91JSAPI 中转站用量','当前 API Key 的累计扣额，包含同一 Key 在其他客户端的调用。');
     const billStatus=node('p','正在读取中转站账单…',bill);
     billStatus.setAttribute('role','status');
     const amount=(cny,quota)=>cny===null?quota.toLocaleString('zh-CN')+' 额度单位':'¥'+cny.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:6});
@@ -2337,7 +2337,7 @@ function showUsage(root){
       else if(usage.pricingStale)node('small','金额沿用上次成功获取的换算规则。',bill);
     }).catch(error=>{billStatus.textContent='未能读取中转站用量：'+error.message});
 
-  const panel=card(root,'组织员工用量','实扣金额按 API 消费日志的请求 ID 核对。此前的调用和 Codex Harness 调用可能没有可对账记录。');
+  const panel=card(root,'组织员工用量','实扣金额按 91JSAPI 消费日志的请求 ID 核对。此前的调用和 Codex Harness 调用可能没有可对账记录。');
   void data('/api/company/employee-usage').then(payload=>{
     const employees=payload?.employees||[];
     const billing=payload?.billing||{totals:[]};

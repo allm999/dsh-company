@@ -29,7 +29,8 @@ const codex = (() => {
   } catch { return null; }
 })();
 const org = join(dirname(home), 'company-organization');
-const relayFile = join(here, '..', '.env');
+mkdirSync(org, { recursive: true });
+const relayFile = join(here, '.env');
 const relay = existsSync(relayFile) ? parseEnv(readFileSync(relayFile, 'utf8')) : {};
 const companyConfig = { ...relay, ...process.env };
 const relayUsage = createRelayUsage(companyConfig, join(dirname(home), 'company-relay-usage.json'), () => profiles.find('p_main')?.proxy || '');
@@ -505,7 +506,7 @@ const MODEL_CANDIDATES = [
 ];
 
 function readEnvRaw() {
-  try { return readFileSync(join(here, '..', '.env'), 'utf8'); } catch { return ''; }
+  try { return readFileSync(relayFile, 'utf8'); } catch { return ''; }
 }
 
 function envValue(text, key) {

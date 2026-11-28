@@ -1,4 +1,29 @@
 {
+  "name": "dsh-company",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./lib/index.js",
+  "browser": "./client.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "start": "node server.mjs --no-open"
+  },
   "dependencies": {
     "undici": "^8.13.1"
   }
