@@ -49,7 +49,7 @@ const ledger = createCallLedger(graph.db, () => profiles.list().profiles
   .map(profile => profiles.find(profile.id)));
 const discussions = createDiscussions(join(dirname(home), 'discussions'), companyConfig, profiles, dsLlm, ledger);
 const employeeRelay = createEmployeeRelay({ resolve: profiles.resolve, secret: employeeSecret, file: join(dirname(home), 'company-employee-billing.jsonl'), ledger });
-const dshBin = join(process.env.APPDATA || '', 'npm', 'node_modules', '@deepseek-ai', 'dsh', 'lib', 'bin.js');
+const dshBin = process.env.DSH_BIN || join(process.env.APPDATA || '', 'npm', 'node_modules', '@deepseek-ai', 'dsh', 'lib', 'bin.js');
 const claude = [process.env.COMPANY_CLAUDE_BIN, join(process.env.USERPROFILE, '.local', 'bin', 'claude.exe'),
   ...(process.env.PATH || '').split(';').filter(Boolean).map(dir => join(dir.replaceAll('"', ''), 'claude.exe'))]
   .find(candidate => candidate && existsSync(candidate));

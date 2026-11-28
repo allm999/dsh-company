@@ -1,13 +1,25 @@
-# Company Workbench for Forge
+# Company Workbench for DSH
 
-Company is a Windows workbench plugin for Forge / DSH Desktop. It provides local task queues, role conversations, employee configuration, meetings, and a model-call ledger. The plugin starts a loopback Node.js service on port 3847 and embeds the workbench in Forge. The task graph and local storage are managed by this service.
+Company Workbench is a Windows plugin for DeepSeek Harness (DSH) Desktop. It adds an organization workspace for assigning tasks, configuring employees and models, and reviewing conversations, meetings, and model usage. A local Node.js service runs at `http://127.0.0.1:3847` and DSH displays the workspace in its sidebar.
 
-## Install in Forge
+## Features
 
-1. Install Node.js 22.19 or later and make sure the installed version can run the dependencies in package-lock.json.
-2. Clone or extract this repository to a directory named dsh-company inside your Forge plugin directory (on the default Windows profile layout, %USERPROFILE%\.forge\plugins).
-3. Run npm ci from the dsh-company directory.
-4. Add the following entry to your active Forge profile's cordis.patch.yml and restart Forge.
+| Workspace | What you can do |
+| --- | --- |
+| Organization | Review the goal tree, task board, and organization status. |
+| Employees | Edit roles and reporting relationships, bind model profiles, and view assigned tasks. |
+| Tasks and task sessions | Create and filter tasks, switch between task conversations, and inspect execution progress. |
+| Independent chat | Switch between available execution backends, API models, or employees. Attach text files and revisit conversations. |
+| Meetings and handoffs | Hold discussions between employees with usable model bindings and review handoff records. |
+| Usage | Review model calls and filter usage by task or meeting. |
+
+## Install in DSH Desktop
+
+1. Install DSH Desktop and Node.js 22.19 or later.
+2. Download `dsh-company.zip` from [Releases](https://github.com/allm999/genesis-ai-studio/releases) and extract it under `%USERPROFILE%\.dsh\plugins`. If you use a custom `DSH_HOME`, extract it under that directory's `plugins` instead.
+3. Run `npm ci` inside the extracted `dsh-company` directory.
+4. Register `dsh-company` as a local package in your active DSH Desktop profile. For a pnpm-based profile, add a dependency named `dsh-company` to its `package.json` using `"link:../../plugins/dsh-company"` when the profile is at `<DSH_HOME>/profiles/desktop`. Run `pnpm install` in that profile directory to resolve the link.
+5. Add this entry to the active profile's `cordis.patch.yml`, restart DSH Desktop, and open **Company Workbench** in the sidebar.
 
 ```yaml
 - insert:
@@ -17,10 +29,30 @@ Company is a Windows workbench plugin for Forge / DSH Desktop. It provides local
         enabled: true
 ```
 
-If Forge uses an embedded runtime that cannot launch Node as a command, add node under config with the absolute path to your local node.exe. Existing installations can also supply root for a separate checkout containing genesis/server.mjs. A fresh installation uses the server packaged with the plugin.
+If DSH Desktop cannot find `node` on its PATH, set `config.node` to the absolute path of `node.exe`. The default execution backend uses DSH's `headless` profile under `DSH_HOME` (default `%USERPROFILE%\.dsh`). If your DSH CLI is installed outside the standard Windows npm directory, set `DSH_BIN` to its `lib/bin.js` before starting DSH Desktop.
 
-Open Company Workbench from the Forge sidebar. You can also run npm start from this repository and open http://127.0.0.1:3847/#organization in your browser.
+For a browser preview, run `npm start` from the plugin directory and open `http://127.0.0.1:3847/#organization`. Add your API profiles in **Settings**. Local DSH execution requires a configured DeepSeek API profile. The default local data directory is `%LOCALAPPDATA%\GenesisAIStudio\codex`.
 
-## Configure models and storage
+## Screenshots
 
-Add your own API endpoints and keys through Settings. Task planning and the default DSH route require a DeepSeek API profile. Local execution requires the chosen Harness to be installed separately. The default Windows data directory is under %LOCALAPPDATA%\GenesisAIStudio. Model credentials, SQLite databases, task files, and conversations belong in local storage.
+The screenshots show the standalone workbench with a clean local data directory.
+
+### Organization overview
+
+![Organization overview with goal tree and task board](docs/images/overview.png)
+
+### Employee configuration
+
+![Employee list with roles and model bindings](docs/images/employees.png)
+
+### Task workspace
+
+![Task list with status and assignee filters](docs/images/tasks.png)
+
+### Independent chat
+
+![Independent chat with history, execution backend selector, and message composer](docs/images/chat.png)
+
+### Employee meetings
+
+![Employee meeting setup and meeting history](docs/images/meetings.png)
